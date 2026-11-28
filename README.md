@@ -48,7 +48,9 @@ and compare the control commands of each aircraft.
   development scenarios only.
 - **Wing break:** with 30 % to 55 % of a wing lost, 80 of 80 flights ended in a touchdown with the detector and
   the rules, against 5 of 80 with the autopilot alone. This scene uses no world model. The damage model is not
-  validated against a real aircraft, and the terrain is flat with no obstacles.
+  validated against a real aircraft, and the terrain is flat with no obstacles. The test did not check the
+  aircraft's never-exceed speed (148 kt): 18 of those 80 saved flights went above it at some point (none at 30 %
+  and 40 % loss, 10 of 16 at 55 %; up to 178 kt), which in a real aircraft could damage the structure.
 - **Emergencies with the world model:** every use of the world model in an emergency failed, because a model
   trained on normal flight only imagines a damaged aircraft as a healthy one.
 - **Language model on telemetry:** only a baseline exists (two local language models, not trained on this data).
@@ -114,7 +116,8 @@ All rights reserved. The material is published for viewing only; see `LICENSE.md
   לא מראה שהוא חסר תועלת באופן כללי.
 - **המתכנן כטייס אוטומטי:** מהיר מהטייס האוטומטי הרגיל באוויר שקט, ופחות טוב ממנו בטורבולנציה.
 - **שבירת כנף:** באובדן של 30 עד 55 אחוז מהכנף, 80 מתוך 80 טיסות הסתיימו בנגיעה בקרקע עם המנגנון, מול 5 מתוך
-  80 עם הטייס האוטומטי לבדו. הסצנה הזו לא משתמשת במודל עולם.
+  80 עם הטייס האוטומטי לבדו. הסצנה הזו לא משתמשת במודל עולם. המבחן לא בדק את המהירות המרבית המותרת למטוס
+  (148 קשר): 18 מתוך 80 הטיסות שניצלו עברו אותה בשלב כלשהו (עד 178 קשר), ובמטוס אמיתי זה עלול לפגוע במבנה.
 - **מודל העולם במצבי חירום:** כל השימושים נכשלו, כי המודל מדמיין מטוס פגוע כאילו הוא תקין.
 - **מודל שפה על טלמטריה:** קיים קו בסיס בלבד. החיבור המאומן בין מודל העולם למודל שפה לא נבנה.
 - **הסימולטור** לא אומת מול נתוני טיסה של פייפר אמיתי.
